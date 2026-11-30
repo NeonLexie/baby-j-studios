@@ -1,9 +1,9 @@
-import { StarterPage } from "@/components/starter-page";
-
 export default function ContactPage() {
 	return (
-		<div className= 'max-w-3xl mx-auto py-20'>
-			<p>Contact page content goes here.</p>
+		<div className="mx-auto max-w-3xl py-20">
+			<h1 className="mb-6 text-4xl font-bold">
+				Tell Us About Your Project<span className="text-logo-blue text-5xl pl-1">.</span>
+			</h1>
 		</div>
-	)
+	);
 }
