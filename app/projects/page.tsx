@@ -1,4 +1,3 @@
-import { StarterPage } from "@/components/starter-page";
 import ProjectsCard from "@/components/projects/projectsCard";
 
 export default function WorkPage() {
