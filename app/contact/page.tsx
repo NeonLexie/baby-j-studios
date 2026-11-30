@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FieldGroup,Field,FieldLabel, FieldSeparator } from "@/components/ui/field";
 
@@ -63,6 +64,9 @@ export default function ContactPage() {
 							/>
 						</Field>
 					</FieldGroup>
+					<Button className="bg-logo-blue  hover:bg-blush-pink">
+						Submit
+					</Button>
 				</form>
 			</Card>
 		</div>
