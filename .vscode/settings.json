@@ -5,6 +5,10 @@
         "/^node -e 'const sharp=require\\(\"sharp\"\\); Promise\\.all\\(process\\.argv\\.slice\\(1\\)\\.map\\(async p=>\\{let m=await sharp\\(p\\)\\.metadata\\(\\);let \\{info\\}=await sharp\\(p\\)\\.trim\\(\\)\\.toBuffer\\(\\{resolveWithObject:true\\}\\); console\\.log\\(p,JSON\\.stringify\\(\\{width:m\\.width,height:m\\.height,trimmedWidth:info\\.width,trimmedHeight:info\\.height,trimOffsetLeft:info\\.trimOffsetLeft,trimOffsetTop:info\\.trimOffsetTop\\}\\)\\);\\}\\)\\)\\.catch\\(console\\.error\\)' public/images/Baby_J\\.png public/images/Baby_J_Studios_Text\\.png$/": {
             "approve": true,
             "matchCommandLine": true
+        },
+        "/^python3 -c 'from pathlib import Path; files=\\[p for p in Path\\(\"components/ui\"\\)\\.glob\\(\"\\*\\.tsx\"\\) if p\\.name != \"button\\.tsx\"\\] \\+ \\[Path\\(\"hooks/use-highlighted-code\\.ts\"\\), Path\\(\"hooks/use-mobile\\.ts\"\\), Path\\(\"lib/highlighter\\.tsx\"\\)\\]; changed=\\[\\]\nfor path in files:\n    if not path\\.exists\\(\\): continue\n    text=path\\.read_text\\(\\); lines=text\\.splitlines\\(keepends=True\\); converted=\\[\\]\n    for line in lines:\n        prefix_len=len\\(line\\)-len\\(line\\.lstrip\\(\" \"\\)\\); prefix=line\\[:prefix_len\\]; rest=line\\[prefix_len:\\]; converted\\.append\\(\"\\\\t\"\\*\\(prefix_len//2\\)\\+\" \"\\*\\(prefix_len%2\\)\\+rest if prefix else line\\)\n    result=\"\"\\.join\\(converted\\)\n    if result != text: path\\.write_text\\(result\\); changed\\.append\\(str\\(path\\)\\)\nprint\\(f\"Converted indentation in \\{len\\(changed\\)\\} files:\"\\)\nprint\\(\"\\\\n\"\\.join\\(changed\\)\\)'$/": {
+            "approve": true,
+            "matchCommandLine": true
         }
     },
     "workbench.colorTheme": "MagicUser Staff"

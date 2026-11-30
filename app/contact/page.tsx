@@ -1,5 +1,9 @@
 import { StarterPage } from "@/components/starter-page";
 
 export default function ContactPage() {
-	return <StarterPage eyebrow="Baby J Studios" title="Contact" description="This is a space to share how to get in touch." />;
+	return (
+		<div className= 'max-w-3xl mx-auto py-20'>
+			<p>Contact page content goes here.</p>
+		</div>
+	)
 }
