@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Card } from "@/components/ui/card";
 
 export default function AboutPage() {
 	return (
@@ -103,7 +104,7 @@ export default function AboutPage() {
 						Meet the developer
 					</p>
 					<h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-						Hi, I&apos;m Lexie<span className="text-logo-blue">.</span>
+						Hi, I&apos;m Alex<span className="text-logo-blue">.</span>
 					</h2>
 					<div className="mt-6 space-y-5 leading-7 text-muted-foreground sm:text-lg sm:leading-8">
 						<p>
@@ -137,7 +138,7 @@ export default function AboutPage() {
 				</div>
 			</section>
 
-			<section className="mt-20 rounded-3xl border border-logo-blue/40 bg-secondary px-7 py-10 text-center sm:px-10 sm:py-14">
+			<Card className="mt-20 rounded-3xl border border-logo-blue/40 bg-secondary px-7 py-10 text-center sm:px-10 sm:py-14">
 				<p className="text-xs font-semibold tracking-[0.18em] text-logo-blue uppercase">
 					Have a project in mind?
 				</p>
@@ -150,11 +151,11 @@ export default function AboutPage() {
 				</p>
 				<Link
 					href="/contact"
-					className="mt-8 inline-flex items-center gap-3 rounded-full bg-logo-blue px-6 py-3.5 text-sm font-medium text-ink-navy transition-colors hover:bg-marigold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+					className="mt-8 inline-flex items-center gap-3 w-fit self-center rounded-full bg-logo-blue px-6 py-3.5 text-sm font-medium text-ink-navy transition-colors hover:bg-marigold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
 				>
 					Start a conversation <ArrowRight aria-hidden="true" className="size-4" />
 				</Link>
-			</section>
+			</Card>
 		</main>
 	);
 }
