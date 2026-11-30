@@ -1,0 +1,79 @@
+[
+  {
+    "id": "boomband-job-signal",
+    "title": "Job Signal",
+    "company": "BoomBand",
+    "category": "professional",
+    "role": "Software Developer",
+    "dateRange": "Sep 2025 – Aug 2026",
+    "description": "A product area within a job marketplace and recruiting platform that enables users to review, enhance, and publish job information.",
+    "contributions": [
+      "Owned feature development from requirements and technical planning through release and iteration.",
+      "Designed workflows for editing, previewing, and publishing job information with safeguards against data loss.",
+      "Integrated frontend features with backend services and PostgreSQL data operations.",
+      "Resolved application state, persistence, and pagination issues and incorporated stakeholder feedback."
+    ],
+    "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "RPCs"],
+    "image": null,
+    "imageAlt": null,
+    "projectUrl": null,
+    "confidential": false
+  },
+  {
+    "id": "art-color-analysis",
+    "title": "Art Archiving Color Analysis Engine",
+    "company": "Independent Contractor",
+    "category": "freelance",
+    "role": "Software Developer/Data Analyst",
+    "dateRange": "Feb 2025 – Sep 2025",
+    "description": "An image analysis engine for an art archiving system that identifies and groups dominant and visually significant colors in artwork.",
+    "contributions": [
+      "Developed a Python-based color analysis engine using k-means clustering.",
+      "Built and optimized an image-processing pipeline with an emphasis on efficiency and maintainability.",
+      "Maintained source code and technical documentation for future integration and enhancements."
+    ],
+    "technologies": ["Python", "Pandas", "OpenCV", "NumPy", "Matplotlib", "K-means clustering"],
+    "image": null,
+    "imageAlt": null,
+    "projectUrl": null,
+    "confidential": true
+  },
+  {
+    "id": "aspen-cloud-development",
+    "title": "Cloud Services & Browser Extensions",
+    "company": "Aspen Technology Group",
+    "category": "professional",
+    "role": "Cloud Developer",
+    "dateRange": "Jul 2023 – Nov 2023",
+    "description": "Cloud microservices and secure browser extensions supporting client-facing functionality, privacy, and system performance.",
+    "contributions": [
+      "Developed AWS Lambda microservices and secure TypeScript browser extensions.",
+      "Integrated third-party enterprise APIs and resolved application issues.",
+      "Created testing guides and scripts to streamline user acceptance testing."
+    ],
+    "technologies": ["AWS Lambda", "TypeScript", "JavaScript", "Python", "Enterprise APIs"],
+    "image": null,
+    "imageAlt": null,
+    "projectUrl": null,
+    "confidential": null
+  },
+  {
+    "id": "dmi-security-application",
+    "title": "Automotive Security Application",
+    "company": "DMI",
+    "category": "professional",
+    "role": "Associate Software Developer",
+    "dateRange": "Jun 2022 – Jun 2023",
+    "description": "A security application developed for Volkswagen of America, integrating automotive platforms with web and cloud services.",
+    "contributions": [
+      "Contributed to application development and REST API integrations.",
+      "Collaborated with UX/UI specialists, architects, and engineering teams to deliver features.",
+      "Developed QA and end-user testing scripts and participated in peer code reviews."
+    ],
+    "technologies": ["React", "AWS Lambda", "API Gateway", "DynamoDB", "REST APIs"],
+    "image": null,
+    "imageAlt": null,
+    "projectUrl": null,
+    "confidential": null
+  }
+]
