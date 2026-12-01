@@ -20,7 +20,7 @@ export default function ContactForm() {
         setFormData(prev => ({ ...prev, [name]: value }));
     };
 
-    function handleSubmit(e: React.FormEvent) {
+    async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
         if (!formData.name) {
             setNameError("Name is required");
@@ -37,12 +37,18 @@ export default function ContactForm() {
             return;
         }
         setMessageError("");
-        console.log(formData);
+        await fetch("/api/contact", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(formData)
+        });
     }
     
     return (
         <Card className="p-6">
-				<form className="flex flex-col gap-6">
+				<form className="flex flex-col gap-6" onSubmit={handleSubmit}>
 					<FieldGroup>
 						<Field>
 							<FieldLabel className="text-lg" htmlFor="name">
@@ -107,7 +113,7 @@ export default function ContactForm() {
                             {messageError && <FieldError className="text-destructive mt-1">{messageError}</FieldError>}
 						</Field>
 					</FieldGroup>
-					<Button className="bg-logo-blue  hover:bg-blush-pink" onClick={handleSubmit}>
+					<Button className="bg-logo-blue  hover:bg-blush-pink" type="submit">
 						Submit
 					</Button>
 				</form>
