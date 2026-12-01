@@ -1,6 +1,6 @@
 'use client';
 import { Card } from "../ui/card";
-import { FieldGroup, Field, FieldLabel } from "../ui/field";
+import { FieldGroup, Field, FieldLabel, FieldError } from "../ui/field";
 import { Button } from "../ui/button";
 import { useState } from "react";
 
@@ -11,10 +11,34 @@ export default function ContactForm() {
         company: "",
         message: ""
     });
+    const [nameError, setNameError] = useState("");
+    const [emailError, setEmailError] = useState(""); 
+    const [messageError, setMessageError] = useState(""); 
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
     };
+
+    function handleSubmit(e: React.FormEvent) {
+        e.preventDefault();
+        if (!formData.name) {
+            setNameError("Name is required");
+            return;
+        }
+        setNameError("");
+        if (!formData.email) {
+            setEmailError("Email is required");
+            return;
+        }
+        setEmailError("");
+        if (!formData.message) {
+            setMessageError("Message is required");
+            return;
+        }
+        setMessageError("");
+        console.log(formData);
+    }
     
     return (
         <Card className="p-6">
@@ -33,6 +57,7 @@ export default function ContactForm() {
                                 value={formData.name}
                                 onChange={handleChange}
 							/>
+                            {nameError && <FieldError className="text-destructive mt-1">{nameError}</FieldError>}
 						</Field>
 						<Field>
 							<FieldLabel className="text-lg" htmlFor="email">
@@ -47,6 +72,7 @@ export default function ContactForm() {
                                 value={formData.email}
                                 onChange={handleChange}
 							/>
+                            {emailError && <FieldError className="text-destructive mt-1">{emailError}</FieldError>}
 						</Field>
 						<Field>
 							<FieldLabel className="text-lg" htmlFor="company">
@@ -78,9 +104,10 @@ export default function ContactForm() {
                                 onChange={handleChange}
 								rows={5}
 							/>
+                            {messageError && <FieldError className="text-destructive mt-1">{messageError}</FieldError>}
 						</Field>
 					</FieldGroup>
-					<Button className="bg-logo-blue  hover:bg-blush-pink" onClick={(e) => { e.preventDefault(); console.log(formData); }}>
+					<Button className="bg-logo-blue  hover:bg-blush-pink" onClick={handleSubmit}>
 						Submit
 					</Button>
 				</form>
