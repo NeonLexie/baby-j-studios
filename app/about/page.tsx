@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, SendHorizontal } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 export default function AboutPage() {
@@ -153,7 +153,7 @@ export default function AboutPage() {
 					href="/contact"
 					className="mt-8 inline-flex w-fit self-center items-center gap-3 rounded-full bg-logo-blue px-6 py-3.5 text-sm font-medium text-ink-navy transition-colors hover:bg-marigold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
 				>
-					Start a conversation <ArrowRight aria-hidden="true" className="size-4" />
+					Start a conversation <SendHorizontal aria-hidden="true" className="size-4" />
 				</Link>
 			</Card>
 		</main>

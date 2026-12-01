@@ -18,7 +18,8 @@
   --dusty-periwinkle: #a7b5cf;
   --siamese-gray: #858d9e;
   --logo-blue: #62cfe0;
-  --marigold: #ebcb68;
+  --marigold: #D4A017;
+  --marigold-light: #f1dfaa;
   --blush-pink: #e59fbe;
 
   /* Base surfaces */
@@ -85,6 +86,8 @@
   --logo-blue: #9ceff9;
   --blush-pink: #e9bfd4;
   --siamese-gray: #a7afbf;
+  --marigold: #f0ce72;
+  --marigold-light: #f7dfa0;
 
   /* Base surfaces */
   --background: #19212e;
@@ -202,6 +205,7 @@
   --color-siamese-gray: var(--siamese-gray);
   --color-logo-blue: var(--logo-blue);
   --color-marigold: var(--marigold);
+  --color-marigold-light: var(--marigold-light);
   --color-blush-pink: var(--blush-pink);
 
   /* Nova radius settings */
