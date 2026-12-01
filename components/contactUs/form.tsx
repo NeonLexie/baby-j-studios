@@ -1,8 +1,21 @@
+'use client';
 import { Card } from "../ui/card";
 import { FieldGroup, Field, FieldLabel } from "../ui/field";
 import { Button } from "../ui/button";
+import { useState } from "react";
 
 export default function ContactForm() {
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        company: "",
+        message: ""
+    });
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
+    };
+    
     return (
         <Card className="p-6">
 				<form className="flex flex-col gap-6">
@@ -17,6 +30,8 @@ export default function ContactForm() {
 								id="name"
 								name="name"
 								placeholder="John Doe"
+                                value={formData.name}
+                                onChange={handleChange}
 							/>
 						</Field>
 						<Field>
@@ -29,6 +44,8 @@ export default function ContactForm() {
 								id="email"
 								name="email"
 								placeholder="john.doe@example.com"
+                                value={formData.email}
+                                onChange={handleChange}
 							/>
 						</Field>
 						<Field>
@@ -41,6 +58,8 @@ export default function ContactForm() {
 								id="company"
 								name="company"
 								placeholder="Acme Corp"
+                                value={formData.company}
+                                onChange={handleChange}
 							/>
 						</Field>
 					</FieldGroup>
@@ -55,11 +74,13 @@ export default function ContactForm() {
 								id="message"
 								name="message"
 								placeholder="Tell us about your project..."
+                                value={formData.message}
+                                onChange={handleChange}
 								rows={5}
 							/>
 						</Field>
 					</FieldGroup>
-					<Button className="bg-logo-blue  hover:bg-blush-pink">
+					<Button className="bg-logo-blue  hover:bg-blush-pink" onClick={(e) => { e.preventDefault(); console.log(formData); }}>
 						Submit
 					</Button>
 				</form>
