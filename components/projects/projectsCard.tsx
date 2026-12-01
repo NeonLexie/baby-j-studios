@@ -1,5 +1,4 @@
 
-import { Lock } from 'lucide-react';
 import { Card, CardTitle } from "../ui/card";
 import { Separator } from "../ui/separator";
 import Pill from "./pill";
