@@ -58,7 +58,7 @@ function HeaderContent({ pathname }: { pathname: string }) {
 				</nav>
 
 				<div className="flex items-center gap-2">
-					<ThemeToggle />
+					{process.env.NODE_ENV === "development" && <ThemeToggle />}
 					<button
 						type="button"
 						aria-label={menuOpen ? "Close menu" : "Open menu"}
