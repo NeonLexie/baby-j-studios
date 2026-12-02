@@ -3,9 +3,9 @@ import ContactForm from "@/components/contactUs/form";
 
 export default function ContactPage() {
 	return (
-		<div className="mx-auto max-w-3xl py-20">
-			<h1 className="mb-6 text-4xl font-bold">
-				Tell Us About Your Project<span className="text-logo-blue text-5xl pl-1">.</span>
+		<div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14 md:py-20">
+			<h1 className="mb-5 text-3xl leading-tight font-bold sm:mb-6 sm:text-4xl">
+				Tell Us About Your Project<span className="pl-1 text-logo-blue text-4xl sm:text-5xl">.</span>
 			</h1>
 			<ContactForm />
 		</div>

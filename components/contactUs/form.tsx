@@ -47,15 +47,15 @@ export default function ContactForm() {
     }
     
     return (
-        <Card className="p-6">
-				<form className="flex flex-col gap-6" onSubmit={handleSubmit}>
+        <Card className="p-4 sm:p-6">
+				<form className="flex flex-col gap-5 sm:gap-6" onSubmit={handleSubmit}>
 					<FieldGroup>
 						<Field>
-							<FieldLabel className="text-lg" htmlFor="name">
+							<FieldLabel className="text-base sm:text-lg" htmlFor="name">
 								Name
 							</FieldLabel>
 							<input
-								className="mt-2 block w-full rounded-md border border-blush-pink p-2"
+								className="mt-2 block min-w-0 w-full rounded-md border border-blush-pink px-3 py-3 text-base"
 								type="text"
 								id="name"
 								name="name"
@@ -66,11 +66,11 @@ export default function ContactForm() {
                             {nameError && <FieldError className="text-destructive mt-1">{nameError}</FieldError>}
 						</Field>
 						<Field>
-							<FieldLabel className="text-lg" htmlFor="email">
+							<FieldLabel className="text-base sm:text-lg" htmlFor="email">
 								Email
 							</FieldLabel>
 							<input
-								className="mt-2 block w-full rounded-md border border-blush-pink p-2"
+								className="mt-2 block min-w-0 w-full rounded-md border border-blush-pink px-3 py-3 text-base"
 								type="email"
 								id="email"
 								name="email"
@@ -81,11 +81,11 @@ export default function ContactForm() {
                             {emailError && <FieldError className="text-destructive mt-1">{emailError}</FieldError>}
 						</Field>
 						<Field>
-							<FieldLabel className="text-lg" htmlFor="company">
+							<FieldLabel className="text-base sm:text-lg" htmlFor="company">
 								Company Name <span className='text-siamese-gray'>(Optional)</span>
 							</FieldLabel>
 							<input
-								className="mt-2 block w-full rounded-md border border-blush-pink p-2"
+								className="mt-2 block min-w-0 w-full rounded-md border border-blush-pink px-3 py-3 text-base"
 								type="text"
 								id="company"
 								name="company"
@@ -98,11 +98,11 @@ export default function ContactForm() {
 					
 					<FieldGroup>
 						<Field>
-							<FieldLabel className="text-lg" htmlFor="message">
+							<FieldLabel className="text-base sm:text-lg" htmlFor="message">
 								Message
 							</FieldLabel>
 							<textarea
-								className="mt-2 block w-full rounded-md border border-blush-pink p-2"
+								className="mt-2 block min-h-36 min-w-0 w-full resize-y rounded-md border border-blush-pink px-3 py-3 text-base"
 								id="message"
 								name="message"
 								placeholder="Tell us about your project..."
@@ -113,7 +113,7 @@ export default function ContactForm() {
                             {messageError && <FieldError className="text-destructive mt-1">{messageError}</FieldError>}
 						</Field>
 					</FieldGroup>
-					<Button className="bg-logo-blue  hover:bg-blush-pink" type="submit">
+					<Button className="h-11 w-full bg-logo-blue text-base hover:bg-blush-pink sm:w-auto" type="submit">
 						Submit
 					</Button>
 				</form>
