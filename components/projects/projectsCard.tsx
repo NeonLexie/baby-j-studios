@@ -19,9 +19,10 @@ interface ProjectCardProps {
 }
 
 export default function ProjectsCard(props: ProjectCardProps) {
-	return (
+	const category = props.category.charAt(0).toUpperCase() + props.category.slice(1);
+    return (
 		<Card className="p-4 gap-2">
-            <p className='text-logo-blue'>{props.category}</p>
+            <p className='text-logo-blue'>{category}</p>
             <CardTitle className="text-lg font-bold">{props.title}</CardTitle>
             <p className="text-muted-foreground font-semibold">{props.role}</p>
             <p>{props.description}</p>
