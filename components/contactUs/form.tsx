@@ -14,6 +14,7 @@ export default function ContactForm() {
     const [nameError, setNameError] = useState("");
     const [emailError, setEmailError] = useState(""); 
     const [messageError, setMessageError] = useState(""); 
+    const [responseMessage, setResponseMessage] = useState("");
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
@@ -37,13 +38,18 @@ export default function ContactForm() {
             return;
         }
         setMessageError("");
-        await fetch("/api/contact", {
+        const response = await fetch("/api/contact", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify(formData)
         });
+        if (response.ok){
+            setResponseMessage("Your message has been sent successfully!");
+        } else {
+            setResponseMessage("There was an error sending your message. Please try again later.");
+        }
     }
     
     return (
@@ -117,6 +123,7 @@ export default function ContactForm() {
 						Submit
 					</Button>
 				</form>
+                {responseMessage && <p className="mt-4 text-center text-base">{responseMessage}</p>}
 			</Card>
     )
 }
