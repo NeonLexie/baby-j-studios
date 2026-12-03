@@ -1,0 +1,19 @@
+name: Release source
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+jobs:
+  release-source:
+    name: Release must come from dev
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reject other source branches
+        if: ${{ github.event.pull_request.head.ref != 'dev' || github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          echo "Open the release pull request from this repository's dev branch."
+          exit 1
