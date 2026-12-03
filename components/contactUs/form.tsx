@@ -15,6 +15,7 @@ export default function ContactForm() {
     const [emailError, setEmailError] = useState(""); 
     const [messageError, setMessageError] = useState(""); 
     const [responseMessage, setResponseMessage] = useState("");
+    const [pending, setPending] = useState(false);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
@@ -38,6 +39,7 @@ export default function ContactForm() {
             return;
         }
         setMessageError("");
+        setPending(true);
         const response = await fetch("/api/contact", {
             method: "POST",
             headers: {
@@ -50,6 +52,7 @@ export default function ContactForm() {
         } else {
             setResponseMessage("There was an error sending your message. Please try again later.");
         }
+        setPending(false);
     }
     
     return (
@@ -119,8 +122,8 @@ export default function ContactForm() {
                             {messageError && <FieldError className="text-destructive mt-1">{messageError}</FieldError>}
 						</Field>
 					</FieldGroup>
-					<Button className="h-11 w-full bg-logo-blue text-base hover:bg-blush-pink sm:w-auto" type="submit">
-						Submit
+					<Button className="h-11 w-full bg-logo-blue text-base hover:bg-blush-pink sm:w-auto" type="submit" disabled={pending}>
+						{pending ? "Submitting..." : "Submit"}
 					</Button>
 				</form>
                 {responseMessage && <p className="mt-4 text-center text-base">{responseMessage}</p>}
