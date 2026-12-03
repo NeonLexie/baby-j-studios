@@ -31,12 +31,19 @@ export async function POST(request: Request) {
 			to: email,
 			replyTo: process.env.CONTACT_EMAIL!,
 			subject: "We've received your inquiry!",
-			text: `Hi ${name},
+			html: `
+                <p>Hi ${name},</p>
 
-Thank you for reaching out to Baby J Studios!
-We've received your inquiry and will be in touch.
+                <p>
+                    Thank you for reaching out to Baby J Studios!<br />
+                    We've received your inquiry and will be in touch.
+                </p>
 
-Baby J Studios`,
+                <p>
+                    Best regards,<br />
+                    <strong>Baby J Studios</strong>
+                </p>
+                `,
 		});
 
 		return NextResponse.json({
