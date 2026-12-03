@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, SendHorizontal } from "lucide-react";
 
+// CI/CD test: no behavior change.
 export default function HomePage() {
 	return (
 		<main className="flex flex-1 items-center px-6 py-24 sm:px-10">
